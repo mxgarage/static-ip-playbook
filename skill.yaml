@@ -1,5 +1,5 @@
 name: "static-ip-playbook"
 title: "Static IP Playbook"
-description: "Set up a front VPS or dedicated static exit, configure and migrate Clash Verge Rev on Apple Silicon and Intel Macs, and diagnose AI routing, DNS, TUN conflicts and application-specific network health."
+description: "Procure AWS Lightsail static IPv4 or an ISP exit, set up a front VPS, migrate Clash Verge Rev on Mac, and verify routing and network health."
 category: "Work and knowledge"
 include_in_prompt: true

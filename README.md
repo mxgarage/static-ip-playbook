@@ -5,15 +5,16 @@
 把下面这段话直接发给你的 Agent：
 
 ```text
-请安装并使用 static-ip-playbook 这个 skill：从 https://github.com/mxgarage/static-ip-playbook 把仓库克隆到本地，装进你的 skills 目录，然后按 SKILL.md 的流程帮我操作。先装前置 VPS；前置代理够用就停在这里，不要默认订阅静态 IP；只有模型订阅、海外社媒运营等需要住宅静态出口的特殊场景，才继续部署静态 IP。所有采购都从 skill 里给的链接开始，付款、登录、验证码这些步骤由我本人完成。
+请安装并使用 static-ip-playbook 这个 skill：从 https://github.com/mxgarage/static-ip-playbook 把仓库克隆到本地，装进你的 skills 目录，然后按 SKILL.md 先判断是否需要固定出口。需要 AWS 机房静态 IPv4 时走 Lightsail 分支；需要住宅/ISP 产品才走对应分支。付款、登录、验证码由我本人完成。
 ```
 
-一套可复用的静态住宅 IP 操作手册：前置 VPS 安装、采购、验价、接线、健康检查、续命、排障。
+一套可复用的静态 IP 操作手册，分别覆盖 AWS 机房静态 IPv4 和住宅/ISP 出口。
 
 ## 里面有什么
 
 - `SKILL.md`：完整方法。先装前置 VPS，再定需求（国家、城市、静态、独享、住宅/ISP 五项），再比价、下单核验、三种接法（直连、分流、经 VPS 链式转发）、上线前健康检查、到期续命、常见排障。
 - `skill.yaml`：skill 描述文件。
+- [AWS Lightsail 静态公网 IPv4](docs/aws-lightsail-static-ip.md)：地区选择与启用、Computer Use 操作路径、实例采购与静态 IP 绑定、账单及额度核验；马来西亚仅作示例。
 - `前置VPS与静态IP指南.md`：前置 VPS 采购、订阅、终端配置与模型订阅环境检查的完整指南。
 - [Clash Verge Rev macOS 配置指南](clash-verge-rev-macos.md)：Apple 芯片 / Intel 芯片安装包选择、手动填写远程订阅、本地 YAML 导入、跨电脑配置对齐，以及旧客户端 YAML 解析报错排查。
 - [网络健康检查与 AI 固定出口](network-health-check.md)：区分配置与实际流量、TUN 路由冲突、企业网络共存、DNS / IPv6 / WebRTC 检查，以及 HTTP 状态和 IP 评分的判断边界。
@@ -33,4 +34,4 @@
 
 ## 怎么用
 
-按 `SKILL.md` 的顺序走。先装前置 VPS；不需要静态 IP 就停在这里，只有模型订阅、海外社媒运营等特殊场景才继续走静态 IP。关键纪律：先验出口再碰目标账号；先对结账总价再付款；到期前续命，优先延长原单保住同一个 IP。
+按 `SKILL.md` 选择适合需求的分支。采购、保留地址和切换客户端出口是不同的步骤；先核对成本，再授权创建，最后验证实际出口。续费或保留方式以该产品的规则为准。
